@@ -1,0 +1,33 @@
+Model
+Trump
+Biden
+Bernie
+
+RoBERTa (encoder)
+0.85
+0.75
+0.67
+Mistral zero-shot
+0.70
+0.83
+0.78
+Mistral few-shot k=1
+0.72
+0.81
+0.77
+Mistral few-shot k=3
+0.72
+0.74
+0.76
+Mistral few-shot k=6
+0.67
+0.80
+0.76
+Mistral few-shot k=9
+0.68
+0.77
+0.74
+Mistral fine-tuned
+0.85
+0.79
+0.73
