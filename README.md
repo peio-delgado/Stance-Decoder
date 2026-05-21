@@ -5,57 +5,54 @@ Comparing RoBERTa (encoder) and Mistral-7B (decoder) on political stance detecti
 ## Structure
 
 ```
-├── interpretability/
-│   ├── data_audit.py       # Check class balance, duplicates, leakage
-│   ├── train_roberta.py    # Fine-tune RoBERTa, cross-target eval
-│   └── analysis.py         # Embeddings, linear probe, saliency, attention
-├── encoder_embeddings.py   # RoBERTa embedding extraction + visualisation
-├── decoder_embeddings.py   # Mistral-7B base embedding extraction + visualisation
-└── qlora_embeddings.py     # QLoRA fine-tuned Mistral embedding extraction + visualisation
+├── stance_encoder.py            # RoBERTa zero-shot + fine-tune
+├── stance_decoder.py            # Mistral-7B zero-shot + QLoRA
+├── stance_1shot.py              # Few-shot prompting
+├── encoder_embeddings.py        # RoBERTa hidden states → PCA/t-SNE/UMAP
+├── decoder_embeddings.py        # Mistral-7B base hidden states → PCA/t-SNE/UMAP
+├── qlora_embeddings.py          # QLoRA decoder hidden states → PCA/t-SNE/UMAP
+└── interpretability/
+    ├── data_audit.py            # Class balance, duplicates, leakage checks
+    ├── train_roberta.py         # Fine-tune RoBERTa + cross-target eval
+    └── analysis.py              # Linear probe, saliency, attention heatmap
 ```
 
 ## Setup
 
 ```bash
-pip install torch transformers peft scikit-learn umap-learn captum matplotlib pandas
+pip install torch transformers peft trl bitsandbytes scikit-learn umap-learn captum matplotlib pandas
 ```
+
+GPU strongly recommended.
 
 ## Usage
 
-**1. Audit the data**
+**Encoder (RoBERTa)**
 ```bash
-python interpretability/data_audit.py --data_dir data/
-```
-
-**2. Train RoBERTa (encoder)**
-```bash
-python interpretability/train_roberta.py --data_dir data/ --output_dir results/
-```
-
-**3. Run interpretability analysis**
-```bash
-python interpretability/analysis.py \
-  --model_dir results/ --data_dir data/ --output_dir results/figures/
-```
-
-**4. Extract and visualise embeddings**
-```bash
-# Encoder (RoBERTa)
+python stance_encoder.py
 python encoder_embeddings.py --model_dir results/ --data_dir data/ --output_dir results/figures/
+```
 
-# Decoder base (Mistral-7B)
+**Decoder (Mistral-7B)**
+```bash
+python stance_decoder.py
 python decoder_embeddings.py --data_dir data/ --output_dir results/figures/
-
-# Decoder fine-tuned (QLoRA)
 python qlora_embeddings.py --adapter_dir qlora-stance-trump/ --data_dir data/ --output_dir results/figures/
 ```
 
-## Key Results
+**Interpretability**
+```bash
+python interpretability/data_audit.py --data_dir data/
+python interpretability/train_roberta.py --data_dir data/ --output_dir results/
+python interpretability/analysis.py --model_dir results/ --data_dir data/ --output_dir results/figures/
+```
+
+## Results
 
 | Model | Trump F1 | Biden F1 | Bernie F1 |
 |---|---|---|---|
-| RoBERTa-large | 0.85 | 0.73 | 0.78 |
-| Mistral-7B (base) | — | — | — |
-| Mistral-7B (QLoRA) | — | — | — |
+| RoBERTa-large (fine-tuned) | 0.85 | 0.73 | 0.78 |
+| Mistral-7B zero-shot | ~0.70 | ~0.83 | ~0.78 |
+| Mistral-7B QLoRA | ~0.85 | ~0.79 | ~0.75 |
 
-Training target: Trump. Biden and Bernie are zero-shot cross-target evaluation.
+Training target: Trump. Biden and Bernie are cross-target evaluation.
