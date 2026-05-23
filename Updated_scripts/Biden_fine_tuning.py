@@ -4,6 +4,7 @@ os.environ["TRANSFORMERS_CACHE"] = "/home/pdelgado010/.cache/huggingface"
 import torch
 import pandas as pd
 from datasets import Dataset
+from sklearn.metrics import classification_report
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from trl import SFTTrainer, SFTConfig
@@ -18,11 +19,39 @@ def load_data(fnames):
 def format_sample(row):
     return f"Tweet: {row['Tweet']}\nTarget: {row['Target']}\nStance: {row['Stance']}"
 
+def get_predicted_label(model, tokenizer, inputs):
+    favor_id = tokenizer.encode("FAVOR", add_special_tokens=False)[0]
+    against_id = tokenizer.encode("AGAINST", add_special_tokens=False)[0]
+    with torch.no_grad():
+        outputs = model(**inputs)
+        logits = outputs.logits[0, -1, :]
+    return "FAVOR" if logits[favor_id].item() > logits[against_id].item() else "AGAINST"
+
+def evaluate(model, tokenizer, test_dataset, device="cuda"):
+    model.eval()
+    predictions = []
+    ground_truth = []
+    for _, row in test_dataset.iterrows():
+        prompt = (f"<s>[INST] You are a stance classification system. "
+                  f"Classify the stance as EXACTLY one of: FAVOR, AGAINST.\n\n"
+                  f"Tweet: {row['Tweet']}\nTarget: {row['Target']}\n"
+                  f"Answer with only one word: FAVOR or AGAINST. [/INST]")
+        inputs = tokenizer(prompt, return_tensors="pt").to(device)
+        pred_label = get_predicted_label(model, tokenizer, inputs)
+        predictions.append(pred_label)
+        ground_truth.append(row["Stance"])
+    print(classification_report(ground_truth, predictions, zero_division=0))
+    return predictions, ground_truth
+
 train_file_biden = "PStance data/raw_train_biden.csv"
 val_file_biden = "PStance data/raw_val_biden.csv"
 
 training_biden = load_data([train_file_biden])
 val_biden = load_data([val_file_biden])
+
+testing_trump  = load_data(["PStance data/raw_test_trump.csv"])
+testing_biden  = load_data(["PStance data/raw_test_biden.csv"])
+testing_bernie = load_data(["PStance data/raw_test_bernie.csv"])
 
 train_dataset = Dataset.from_pandas(training_biden)
 train_dataset = train_dataset.map(lambda x: {"text": format_sample(x)})
@@ -92,7 +121,6 @@ trainer.train()
 
 trainer.save_model("./qlora-stance-biden")
 tokenizer.save_pretrained("./qlora-stance-biden")
-
 
 tokenizer.padding_side = "left"
 
