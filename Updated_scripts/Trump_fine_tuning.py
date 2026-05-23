@@ -4,11 +4,10 @@ os.environ["TRANSFORMERS_CACHE"] = "/home/pdelgado010/.cache/huggingface"
 import torch
 import pandas as pd
 from datasets import Dataset
+from sklearn.metrics import classification_report
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from trl import SFTTrainer, SFTConfig
-
-# HELPER FUNCTIONS
 
 def load_data(fnames):
     data = []
@@ -20,9 +19,29 @@ def load_data(fnames):
 def format_sample(row):
     return f"Tweet: {row['Tweet']}\nTarget: {row['Target']}\nStance: {row['Stance']}"
 
+def get_predicted_label(model, tokenizer, inputs):
+    favor_id = tokenizer.encode("FAVOR", add_special_tokens=False)[0]
+    against_id = tokenizer.encode("AGAINST", add_special_tokens=False)[0]
+    with torch.no_grad():
+        outputs = model(**inputs)
+        logits = outputs.logits[0, -1, :]
+    return "FAVOR" if logits[favor_id].item() > logits[against_id].item() else "AGAINST"
 
-
-# DATA LOADING & PREPARATION (TRUMP ONLY)
+def evaluate(model, tokenizer, test_dataset, device="cuda"):
+    model.eval()
+    predictions = []
+    ground_truth = []
+    for _, row in test_dataset.iterrows():
+        prompt = (f"<s>[INST] You are a stance classification system. "
+                  f"Classify the stance as EXACTLY one of: FAVOR, AGAINST.\n\n"
+                  f"Tweet: {row['Tweet']}\nTarget: {row['Target']}\n"
+                  f"Answer with only one word: FAVOR or AGAINST. [/INST]")
+        inputs = tokenizer(prompt, return_tensors="pt").to(device)
+        pred_label = get_predicted_label(model, tokenizer, inputs)
+        predictions.append(pred_label)
+        ground_truth.append(row["Stance"])
+    print(classification_report(ground_truth, predictions, zero_division=0))
+    return predictions, ground_truth
 
 train_file_trump = "PStance data/raw_train_trump.csv"
 val_file_trump = "PStance data/raw_val_trump.csv"
@@ -30,22 +49,20 @@ val_file_trump = "PStance data/raw_val_trump.csv"
 training_trump = load_data([train_file_trump])
 val_trump = load_data([val_file_trump])
 
-# Converting to HuggingFace Dataset
+testing_trump  = load_data(["PStance data/raw_test_trump.csv"])
+testing_biden  = load_data(["PStance data/raw_test_biden.csv"])
+testing_bernie = load_data(["PStance data/raw_test_bernie.csv"])
+
 train_dataset = Dataset.from_pandas(training_trump)
 train_dataset = train_dataset.map(lambda x: {"text": format_sample(x)})
 
 val_dataset = Dataset.from_pandas(val_trump)
 val_dataset = val_dataset.map(lambda x: {"text": format_sample(x)})
 
-# Tokenizer Setup
 tokenizer = AutoTokenizer.from_pretrained("mistralai/Mistral-7B-Instruct-v0.3")
 tokenizer.pad_token = tokenizer.eos_token
-tokenizer.padding_side = "right" # Crucial change for training stability
+tokenizer.padding_side = "right"
 
-
-# FINE-TUNING SETUP (QLoRA)
-
-# Quantization config
 bnb_config = BitsAndBytesConfig(
     load_in_4bit=True,
     bnb_4bit_quant_type="nf4",
@@ -53,14 +70,12 @@ bnb_config = BitsAndBytesConfig(
     bnb_4bit_use_double_quant=True,
 )
 
-# Load quantized model
 model = AutoModelForCausalLM.from_pretrained(
     "mistralai/Mistral-7B-Instruct-v0.3",
     quantization_config=bnb_config,
     device_map="auto",
 )
 
-# Prepare for QLoRA
 model = prepare_model_for_kbit_training(model)
 
 lora_config = LoraConfig(
@@ -74,9 +89,6 @@ lora_config = LoraConfig(
 
 model = get_peft_model(model, lora_config)
 
-
-# TRAINING EXECUTION
-
 trainer = SFTTrainer(
     model=model,
     train_dataset=train_dataset,
@@ -89,20 +101,14 @@ trainer = SFTTrainer(
         per_device_train_batch_size=4,
         gradient_accumulation_steps=4,
         fp16=True,
-
-        # Checkpoints strategy
         eval_strategy="epoch",
         save_strategy="epoch", 
         load_best_model_at_end=True,  
         metric_for_best_model="eval_loss",         
         save_total_limit=2,                                          
-        
-        # Logging configurations
         logging_dir="./logs",
         logging_steps=50,               
         report_to="none",               
-        
-        # Hyperparameters
         seed=42,
         learning_rate=2e-4,             
         warmup_ratio=0.03,              
@@ -113,12 +119,9 @@ trainer = SFTTrainer(
 print("Starting QLoRA Fine-Tuning loop on Trump data...")
 trainer.train()
 
-# Save final adapter weights and configurations
 trainer.save_model("./qlora-stance-trump")
 tokenizer.save_pretrained("./qlora-stance-trump")
 
-
-# Switch padding back to left for generation/evaluation
 tokenizer.padding_side = "left"
 
 print("=== Fine-tuned | Trump (in-target) ===")
