@@ -51,7 +51,7 @@ def evaluate_with_trainer(trainer, test_df, tokenizer, target_name):
     test_encodings = tokenize(test_df, tokenizer)
     test_dataset = StanceDataset(test_encodings, test_df["label"].tolist())
     
-    # El trainer predice todo el dataset en batches automáticamente a velocidad máxima
+
     predictions_output = trainer.predict(test_dataset)
     preds = np.argmax(predictions_output.predictions, axis=-1)
     

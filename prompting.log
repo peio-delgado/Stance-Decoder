@@ -1,0 +1,129 @@
+=== Zero-shot | Trump ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.71      0.78      0.74       425
+       FAVOR       0.70      0.61      0.65       352
+
+    accuracy                           0.70       777
+   macro avg       0.70      0.70      0.70       777
+weighted avg       0.70      0.70      0.70       777
+
+=== Zero-shot | Biden ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.83      0.87      0.85       408
+       FAVOR       0.84      0.78      0.81       337
+
+    accuracy                           0.83       745
+   macro avg       0.83      0.83      0.83       745
+weighted avg       0.83      0.83      0.83       745
+
+=== Zero-shot | Bernie ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.75      0.75      0.75       292
+       FAVOR       0.79      0.79      0.79       343
+
+    accuracy                           0.77       635
+   macro avg       0.77      0.77      0.77       635
+weighted avg       0.77      0.77      0.77       635
+
+
+
+================ RUNNING FEW-SHOT k=4 ================
+=== Few-shot k=4 | Trump ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.73      0.87      0.80       425
+       FAVOR       0.80      0.61      0.69       352
+
+    accuracy                           0.75       777
+   macro avg       0.76      0.74      0.74       777
+weighted avg       0.76      0.75      0.75       777
+
+=== Few-shot k=4 | Biden ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.82      0.92      0.86       408
+       FAVOR       0.88      0.75      0.81       337
+
+    accuracy                           0.84       745
+   macro avg       0.85      0.83      0.84       745
+weighted avg       0.85      0.84      0.84       745
+
+=== Few-shot k=4 | Bernie ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.74      0.78      0.76       292
+       FAVOR       0.80      0.77      0.79       343
+
+    accuracy                           0.77       635
+   macro avg       0.77      0.78      0.77       635
+weighted avg       0.78      0.77      0.78       635
+
+
+
+================ RUNNING FEW-SHOT k=8 ================
+=== Few-shot k=8 | Trump ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.66      0.95      0.78       425
+       FAVOR       0.87      0.39      0.54       352
+
+    accuracy                           0.70       777
+   macro avg       0.76      0.67      0.66       777
+weighted avg       0.75      0.70      0.67       777
+
+=== Few-shot k=8 | Biden ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.79      0.95      0.86       408
+       FAVOR       0.92      0.69      0.79       337
+
+    accuracy                           0.83       745
+   macro avg       0.86      0.82      0.83       745
+weighted avg       0.85      0.83      0.83       745
+
+=== Few-shot k=8 | Bernie ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.66      0.92      0.77       292
+       FAVOR       0.90      0.59      0.71       343
+
+    accuracy                           0.74       635
+   macro avg       0.78      0.76      0.74       635
+weighted avg       0.79      0.74      0.74       635
+
+
+
+================ RUNNING FEW-SHOT k=12 ================
+=== Few-shot k=12 | Trump ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.67      0.92      0.78       425
+       FAVOR       0.83      0.46      0.59       352
+
+    accuracy                           0.71       777
+   macro avg       0.75      0.69      0.68       777
+weighted avg       0.74      0.71      0.69       777
+
+=== Few-shot k=12 | Biden ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.74      0.96      0.84       408
+       FAVOR       0.92      0.59      0.72       337
+
+    accuracy                           0.79       745
+   macro avg       0.83      0.78      0.78       745
+weighted avg       0.82      0.79      0.78       745
+
+=== Few-shot k=12 | Bernie ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.72      0.80      0.76       292
+       FAVOR       0.81      0.73      0.77       343
+
+    accuracy                           0.76       635
+   macro avg       0.76      0.77      0.76       635
+weighted avg       0.77      0.76      0.76       635
+

@@ -31,8 +31,8 @@ PStance data/
 *.tsv
 *.jsonl
 
-# Logs
-
+# Shells
+*.sh
 
 # Jupyter
 .ipynb_checkpoints/

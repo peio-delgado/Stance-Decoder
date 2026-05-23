@@ -1,0 +1,53 @@
+Starting QLoRA Fine-Tuning loop on Bernie data...
+{'loss': 2.2514, 'grad_norm': 1.679484248161316, 'learning_rate': 0.00019976636950001174, 'entropy': 2.250307624936104, 'num_tokens': 55222.0, 'mean_token_accuracy': 0.554431507140398, 'epoch': 0.16}
+{'loss': 2.045, 'grad_norm': 1.7593339681625366, 'learning_rate': 0.00019715054735093543, 'entropy': 2.113442802429199, 'num_tokens': 109845.0, 'mean_token_accuracy': 0.5881234332919121, 'epoch': 0.32}
+{'loss': 2.0422, 'grad_norm': 1.527053713798523, 'learning_rate': 0.00019170335672509322, 'entropy': 2.113906940817833, 'num_tokens': 164906.0, 'mean_token_accuracy': 0.5910257786512375, 'epoch': 0.47}
+{'loss': 2.0461, 'grad_norm': 1.5726182460784912, 'learning_rate': 0.00018358355127077113, 'entropy': 2.113955319523811, 'num_tokens': 219742.0, 'mean_token_accuracy': 0.591067578047514, 'epoch': 0.63}
+{'loss': 2.0493, 'grad_norm': 1.5757051706314087, 'learning_rate': 0.00017302777567837724, 'entropy': 2.1233320558071136, 'num_tokens': 274586.0, 'mean_token_accuracy': 0.5903804288804531, 'epoch': 0.79}
+{'loss': 2.0189, 'grad_norm': 1.5599218606948853, 'learning_rate': 0.00016034366887610158, 'entropy': 2.089192046523094, 'num_tokens': 328750.0, 'mean_token_accuracy': 0.5928146398067474, 'epoch': 0.95}
+{'eval_loss': 1.9936680793762207, 'eval_runtime': 11.0275, 'eval_samples_per_second': 57.493, 'eval_steps_per_second': 7.255, 'eval_entropy': 2.0990744173526763, 'eval_num_tokens': 345739.0, 'eval_mean_token_accuracy': 0.5979898445308208, 'epoch': 1.0}
+{'loss': 1.7103, 'grad_norm': 2.439690351486206, 'learning_rate': 0.00014590089816006517, 'entropy': 1.8263240027427674, 'num_tokens': 382789.0, 'mean_token_accuracy': 0.6394050413370133, 'epoch': 1.11}
+{'loss': 1.5128, 'grad_norm': 2.0537970066070557, 'learning_rate': 0.00013012038556146183, 'entropy': 1.6414741832017898, 'num_tokens': 437691.0, 'mean_token_accuracy': 0.668557058274746, 'epoch': 1.27}
+{'loss': 1.5056, 'grad_norm': 2.1809113025665283, 'learning_rate': 0.00011346204043888207, 'entropy': 1.6374578726291658, 'num_tokens': 492102.0, 'mean_token_accuracy': 0.6687197479605674, 'epoch': 1.42}
+{'loss': 1.5095, 'grad_norm': 2.1357502937316895, 'learning_rate': 9.641135581878092e-05, 'entropy': 1.6357421261072158, 'num_tokens': 546677.0, 'mean_token_accuracy': 0.6675788435339928, 'epoch': 1.58}
+{'loss': 1.5049, 'grad_norm': 2.4860730171203613, 'learning_rate': 7.946525912212526e-05, 'entropy': 1.6375545632839204, 'num_tokens': 601471.0, 'mean_token_accuracy': 0.6709974437952042, 'epoch': 1.74}
+{'loss': 1.4686, 'grad_norm': 2.2366254329681396, 'learning_rate': 6.311762964552708e-05, 'entropy': 1.6026458698511123, 'num_tokens': 655875.0, 'mean_token_accuracy': 0.6756532642245293, 'epoch': 1.9}
+{'eval_loss': 2.0806448459625244, 'eval_runtime': 10.9688, 'eval_samples_per_second': 57.801, 'eval_steps_per_second': 7.293, 'eval_entropy': 1.789823703467846, 'eval_num_tokens': 691478.0, 'eval_mean_token_accuracy': 0.5902790866792202, 'epoch': 2.0}
+{'loss': 1.3067, 'grad_norm': 3.1467249393463135, 'learning_rate': 4.78449048773176e-05, 'entropy': 1.457759231030941, 'num_tokens': 711107.0, 'mean_token_accuracy': 0.7097424620389938, 'epoch': 2.06}
+{'loss': 0.8805, 'grad_norm': 3.32792329788208, 'learning_rate': 3.409219514000298e-05, 'entropy': 1.0796461552381516, 'num_tokens': 766399.0, 'mean_token_accuracy': 0.7902022314071655, 'epoch': 2.22}
+{'loss': 0.877, 'grad_norm': 3.416144371032715, 'learning_rate': 2.226031123580855e-05, 'entropy': 1.069717092514038, 'num_tokens': 821145.0, 'mean_token_accuracy': 0.7898397415876388, 'epoch': 2.37}
+{'loss': 0.8663, 'grad_norm': 3.1476128101348877, 'learning_rate': 1.269408316333499e-05, 'entropy': 1.0715816828608513, 'num_tokens': 875650.0, 'mean_token_accuracy': 0.7917353245615959, 'epoch': 2.53}
+{'loss': 0.8391, 'grad_norm': 3.1225171089172363, 'learning_rate': 5.672310346203846e-06, 'entropy': 1.040067884027958, 'num_tokens': 929705.0, 'mean_token_accuracy': 0.7970600768923759, 'epoch': 2.69}
+{'loss': 0.8612, 'grad_norm': 3.161990165710449, 'learning_rate': 1.3996362655642415e-06, 'entropy': 1.0591558200120925, 'num_tokens': 984018.0, 'mean_token_accuracy': 0.7951750227808952, 'epoch': 2.85}
+{'eval_loss': 2.3968379497528076, 'eval_runtime': 11.0623, 'eval_samples_per_second': 57.312, 'eval_steps_per_second': 7.232, 'eval_entropy': 1.4592872634530067, 'eval_num_tokens': 1037217.0, 'eval_mean_token_accuracy': 0.5744911000132561, 'epoch': 3.0}
+{'train_runtime': 1063.9059, 'train_samples_per_second': 14.257, 'train_steps_per_second': 0.891, 'train_loss': 1.4826708121641778, 'epoch': 3.0}
+=== Fine-tuned | Bernie (in-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.83      0.64      0.72       292
+       FAVOR       0.74      0.89      0.81       343
+
+    accuracy                           0.77       635
+   macro avg       0.79      0.76      0.76       635
+weighted avg       0.78      0.77      0.77       635
+
+=== Fine-tuned | Trump (cross-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.72      0.79      0.75       425
+       FAVOR       0.71      0.63      0.67       352
+
+    accuracy                           0.72       777
+   macro avg       0.71      0.71      0.71       777
+weighted avg       0.72      0.72      0.71       777
+
+=== Fine-tuned | Biden (cross-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.85      0.78      0.81       408
+       FAVOR       0.76      0.84      0.79       337
+
+    accuracy                           0.80       745
+   macro avg       0.80      0.81      0.80       745
+weighted avg       0.81      0.80      0.80       745
+

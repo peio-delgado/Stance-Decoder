@@ -1,0 +1,148 @@
+{
+  "best_global_step": 726,
+  "best_metric": 0.3809605538845062,
+  "best_model_checkpoint": "./ckpt-biden/checkpoint-726",
+  "epoch": 2.0,
+  "eval_steps": 500,
+  "global_step": 726,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 0.13774104683195593,
+      "grad_norm": 12.812470436096191,
+      "learning_rate": 1.9988673391830082e-05,
+      "loss": 0.7099,
+      "step": 50
+    },
+    {
+      "epoch": 0.27548209366391185,
+      "grad_norm": 24.9697208404541,
+      "learning_rate": 1.9807852804032306e-05,
+      "loss": 0.5696,
+      "step": 100
+    },
+    {
+      "epoch": 0.4132231404958678,
+      "grad_norm": 50.614322662353516,
+      "learning_rate": 1.941041901231127e-05,
+      "loss": 0.4624,
+      "step": 150
+    },
+    {
+      "epoch": 0.5509641873278237,
+      "grad_norm": 15.235289573669434,
+      "learning_rate": 1.8805149616483384e-05,
+      "loss": 0.5187,
+      "step": 200
+    },
+    {
+      "epoch": 0.6887052341597796,
+      "grad_norm": 43.2707405090332,
+      "learning_rate": 1.8005412409243604e-05,
+      "loss": 0.4335,
+      "step": 250
+    },
+    {
+      "epoch": 0.8264462809917356,
+      "grad_norm": 8.972448348999023,
+      "learning_rate": 1.702887013923001e-05,
+      "loss": 0.4457,
+      "step": 300
+    },
+    {
+      "epoch": 0.9641873278236914,
+      "grad_norm": 19.594425201416016,
+      "learning_rate": 1.5897090417019622e-05,
+      "loss": 0.4305,
+      "step": 350
+    },
+    {
+      "epoch": 1.0,
+      "eval_loss": 0.4177856743335724,
+      "eval_runtime": 0.5879,
+      "eval_samples_per_second": 1267.294,
+      "eval_steps_per_second": 79.95,
+      "step": 363
+    },
+    {
+      "epoch": 1.1019283746556474,
+      "grad_norm": 12.845796585083008,
+      "learning_rate": 1.4635069379551054e-05,
+      "loss": 0.3954,
+      "step": 400
+    },
+    {
+      "epoch": 1.2396694214876034,
+      "grad_norm": 11.36131763458252,
+      "learning_rate": 1.3270679633174219e-05,
+      "loss": 0.3675,
+      "step": 450
+    },
+    {
+      "epoch": 1.3774104683195592,
+      "grad_norm": 7.308881759643555,
+      "learning_rate": 1.1834054667886146e-05,
+      "loss": 0.3464,
+      "step": 500
+    },
+    {
+      "epoch": 1.5151515151515151,
+      "grad_norm": 12.639426231384277,
+      "learning_rate": 1.0356923338389807e-05,
+      "loss": 0.4051,
+      "step": 550
+    },
+    {
+      "epoch": 1.6528925619834711,
+      "grad_norm": 39.10596466064453,
+      "learning_rate": 8.871909110421355e-06,
+      "loss": 0.2978,
+      "step": 600
+    },
+    {
+      "epoch": 1.790633608815427,
+      "grad_norm": 27.897663116455078,
+      "learning_rate": 7.411809548974792e-06,
+      "loss": 0.2936,
+      "step": 650
+    },
+    {
+      "epoch": 1.9283746556473829,
+      "grad_norm": 14.102959632873535,
+      "learning_rate": 6.008871961424259e-06,
+      "loss": 0.2962,
+      "step": 700
+    },
+    {
+      "epoch": 2.0,
+      "eval_loss": 0.3809605538845062,
+      "eval_runtime": 0.5875,
+      "eval_samples_per_second": 1268.033,
+      "eval_steps_per_second": 79.997,
+      "step": 726
+    }
+  ],
+  "logging_steps": 50,
+  "max_steps": 1089,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 3,
+  "save_steps": 500,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": false
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 2705396747741184.0,
+  "train_batch_size": 16,
+  "trial_name": null,
+  "trial_params": null
+}
