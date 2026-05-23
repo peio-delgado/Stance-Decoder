@@ -93,4 +93,14 @@ trainer.train()
 trainer.save_model("./qlora-stance-biden")
 tokenizer.save_pretrained("./qlora-stance-biden")
 
-print("Fine-tuning complete! Model saved to: ./qlora-stance-biden")
+
+tokenizer.padding_side = "left"
+
+print("=== Fine-tuned | Biden (in-target) ===")
+evaluate(model, tokenizer, testing_biden)
+
+print("=== Fine-tuned | Trump (cross-target) ===")
+evaluate(model, tokenizer, testing_trump)
+
+print("=== Fine-tuned | Bernie (cross-target) ===")
+evaluate(model, tokenizer, testing_bernie)
