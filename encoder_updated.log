@@ -1,0 +1,164 @@
+{'loss': 0.6941, 'grad_norm': 3.9046361446380615, 'learning_rate': 1.9993781375715172e-05, 'epoch': 0.13}
+{'loss': 0.6366, 'grad_norm': 16.64625358581543, 'learning_rate': 1.985429439822596e-05, 'epoch': 0.25}
+{'loss': 0.5307, 'grad_norm': 21.130146026611328, 'learning_rate': 1.953376425284846e-05, 'epoch': 0.38}
+{'loss': 0.465, 'grad_norm': 59.832157135009766, 'learning_rate': 1.903807972172959e-05, 'epoch': 0.5}
+{'loss': 0.4842, 'grad_norm': 17.469335556030273, 'learning_rate': 1.8376347524656735e-05, 'epoch': 0.63}
+{'loss': 0.4376, 'grad_norm': 7.602783203125, 'learning_rate': 1.7560725010335985e-05, 'epoch': 0.75}
+{'loss': 0.45, 'grad_norm': 17.950191497802734, 'learning_rate': 1.660619680149388e-05, 'epoch': 0.88}
+{'eval_loss': 0.3395865261554718, 'eval_runtime': 0.6718, 'eval_samples_per_second': 1211.743, 'eval_steps_per_second': 75.92, 'epoch': 1.0}
+{'loss': 0.3754, 'grad_norm': 15.675847053527832, 'learning_rate': 1.5530299497280395e-05, 'epoch': 1.01}
+{'loss': 0.3897, 'grad_norm': 27.43327522277832, 'learning_rate': 1.435279949074264e-05, 'epoch': 1.13}
+{'loss': 0.3613, 'grad_norm': 109.49713897705078, 'learning_rate': 1.3095329820508974e-05, 'epoch': 1.26}
+{'loss': 0.3217, 'grad_norm': 21.051624298095703, 'learning_rate': 1.1780992728447018e-05, 'epoch': 1.38}
+{'loss': 0.3189, 'grad_norm': 18.09018325805664, 'learning_rate': 1.0433935225109135e-05, 'epoch': 1.51}
+{'loss': 0.3069, 'grad_norm': 16.07839012145996, 'learning_rate': 9.078905460680064e-06, 'epoch': 1.63}
+{'loss': 0.3126, 'grad_norm': 12.01868724822998, 'learning_rate': 7.740798051782922e-06, 'epoch': 1.76}
+{'loss': 0.2883, 'grad_norm': 33.59708786010742, 'learning_rate': 6.444196717402721e-06, 'epoch': 1.88}
+{'eval_loss': 0.3911692500114441, 'eval_runtime': 0.6632, 'eval_samples_per_second': 1227.466, 'eval_steps_per_second': 76.905, 'epoch': 2.0}
+{'loss': 0.2726, 'grad_norm': 108.105712890625, 'learning_rate': 5.212922626623533e-06, 'epoch': 2.01}
+{'loss': 0.1886, 'grad_norm': 24.458770751953125, 'learning_rate': 4.06959675593796e-06, 'epoch': 2.14}
+{'loss': 0.2164, 'grad_norm': 0.3073064088821411, 'learning_rate': 3.0352242965035562e-06, 'epoch': 2.26}
+{'loss': 0.2508, 'grad_norm': 33.1773796081543, 'learning_rate': 2.1288087466191053e-06, 'epoch': 2.39}
+{'loss': 0.227, 'grad_norm': 0.4352782070636749, 'learning_rate': 1.3670027793165642e-06, 'epoch': 2.51}
+{'loss': 0.2329, 'grad_norm': 6.4713215827941895, 'learning_rate': 7.638022993317873e-07, 'epoch': 2.64}
+{'loss': 0.2243, 'grad_norm': 88.50271606445312, 'learning_rate': 3.302893102415994e-07, 'epoch': 2.76}
+{'loss': 0.2266, 'grad_norm': 6.475587844848633, 'learning_rate': 7.442831581399357e-08, 'epoch': 2.89}
+{'eval_loss': 0.5146071314811707, 'eval_runtime': 0.6671, 'eval_samples_per_second': 1220.258, 'eval_steps_per_second': 76.453, 'epoch': 3.0}
+{'train_runtime': 95.5072, 'train_samples_per_second': 199.838, 'train_steps_per_second': 12.502, 'train_loss': 0.3535229101452596, 'epoch': 3.0}
+=== Fine-tuned | Trump (in-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.81      0.96      0.88       425
+       FAVOR       0.93      0.73      0.82       352
+
+    accuracy                           0.85       777
+   macro avg       0.87      0.84      0.85       777
+weighted avg       0.86      0.85      0.85       777
+
+=== Fine-tuned | Biden (cross-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.57      0.61      0.59       408
+       FAVOR       0.49      0.45      0.47       337
+
+    accuracy                           0.54       745
+   macro avg       0.53      0.53      0.53       745
+weighted avg       0.53      0.54      0.54       745
+
+=== Fine-tuned | Bernie (cross-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.43      0.49      0.46       292
+       FAVOR       0.51      0.44      0.47       343
+
+    accuracy                           0.47       635
+   macro avg       0.47      0.47      0.47       635
+weighted avg       0.47      0.47      0.47       635
+
+{'loss': 0.7099, 'grad_norm': 12.812470436096191, 'learning_rate': 1.9988673391830082e-05, 'epoch': 0.14}
+{'loss': 0.5696, 'grad_norm': 24.9697208404541, 'learning_rate': 1.9807852804032306e-05, 'epoch': 0.28}
+{'loss': 0.4624, 'grad_norm': 50.614322662353516, 'learning_rate': 1.941041901231127e-05, 'epoch': 0.41}
+{'loss': 0.5187, 'grad_norm': 15.235289573669434, 'learning_rate': 1.8805149616483384e-05, 'epoch': 0.55}
+{'loss': 0.4335, 'grad_norm': 43.2707405090332, 'learning_rate': 1.8005412409243604e-05, 'epoch': 0.69}
+{'loss': 0.4457, 'grad_norm': 8.972448348999023, 'learning_rate': 1.702887013923001e-05, 'epoch': 0.83}
+{'loss': 0.4305, 'grad_norm': 19.594425201416016, 'learning_rate': 1.5897090417019622e-05, 'epoch': 0.96}
+{'eval_loss': 0.4177856743335724, 'eval_runtime': 0.5879, 'eval_samples_per_second': 1267.294, 'eval_steps_per_second': 79.95, 'epoch': 1.0}
+{'loss': 0.3954, 'grad_norm': 12.845796585083008, 'learning_rate': 1.4635069379551054e-05, 'epoch': 1.1}
+{'loss': 0.3675, 'grad_norm': 11.36131763458252, 'learning_rate': 1.3270679633174219e-05, 'epoch': 1.24}
+{'loss': 0.3464, 'grad_norm': 7.308881759643555, 'learning_rate': 1.1834054667886146e-05, 'epoch': 1.38}
+{'loss': 0.4051, 'grad_norm': 12.639426231384277, 'learning_rate': 1.0356923338389807e-05, 'epoch': 1.52}
+{'loss': 0.2978, 'grad_norm': 39.10596466064453, 'learning_rate': 8.871909110421355e-06, 'epoch': 1.65}
+{'loss': 0.2936, 'grad_norm': 27.897663116455078, 'learning_rate': 7.411809548974792e-06, 'epoch': 1.79}
+{'loss': 0.2962, 'grad_norm': 14.102959632873535, 'learning_rate': 6.008871961424259e-06, 'epoch': 1.93}
+{'eval_loss': 0.3809605538845062, 'eval_runtime': 0.5875, 'eval_samples_per_second': 1268.033, 'eval_steps_per_second': 79.997, 'epoch': 2.0}
+{'loss': 0.2523, 'grad_norm': 17.497650146484375, 'learning_rate': 4.694081193465921e-06, 'epoch': 2.07}
+{'loss': 0.2327, 'grad_norm': 2.15203595161438, 'learning_rate': 3.496475307398095e-06, 'epoch': 2.2}
+{'loss': 0.201, 'grad_norm': 21.763086318969727, 'learning_rate': 2.4425042564574186e-06, 'epoch': 2.34}
+{'loss': 0.2036, 'grad_norm': 33.97232437133789, 'learning_rate': 1.5554457193313988e-06, 'epoch': 2.48}
+{'loss': 0.2238, 'grad_norm': 5.167508602142334, 'learning_rate': 8.548909965456064e-07, 'epoch': 2.62}
+{'loss': 0.2095, 'grad_norm': 11.050165176391602, 'learning_rate': 3.5631232305893047e-07, 'epoch': 2.75}
+{'loss': 0.1962, 'grad_norm': 2.852069854736328, 'learning_rate': 7.072115326711704e-08, 'epoch': 2.89}
+{'eval_loss': 0.48904651403427124, 'eval_runtime': 0.588, 'eval_samples_per_second': 1267.087, 'eval_steps_per_second': 79.937, 'epoch': 3.0}
+{'train_runtime': 88.4265, 'train_samples_per_second': 196.977, 'train_steps_per_second': 12.315, 'train_loss': 0.35162343357110704, 'epoch': 3.0}
+=== Fine-tuned | Biden (in-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.82      0.91      0.86       408
+       FAVOR       0.88      0.76      0.81       337
+
+    accuracy                           0.84       745
+   macro avg       0.85      0.84      0.84       745
+weighted avg       0.85      0.84      0.84       745
+
+=== Fine-tuned | Trump (cross-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.59      0.68      0.63       425
+       FAVOR       0.52      0.42      0.47       352
+
+    accuracy                           0.56       777
+   macro avg       0.56      0.55      0.55       777
+weighted avg       0.56      0.56      0.56       777
+
+=== Fine-tuned | Bernie (cross-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.66      0.81      0.72       292
+       FAVOR       0.80      0.64      0.71       343
+
+    accuracy                           0.72       635
+   macro avg       0.73      0.72      0.72       635
+weighted avg       0.73      0.72      0.72       635
+
+{'loss': 0.6886, 'grad_norm': 3.0884950160980225, 'learning_rate': 1.9976636950001172e-05, 'epoch': 0.16}
+{'loss': 0.5694, 'grad_norm': 19.372602462768555, 'learning_rate': 1.9715054735093543e-05, 'epoch': 0.32}
+{'loss': 0.5653, 'grad_norm': 24.727020263671875, 'learning_rate': 1.9170335672509324e-05, 'epoch': 0.47}
+{'loss': 0.558, 'grad_norm': 49.46646499633789, 'learning_rate': 1.8358355127077115e-05, 'epoch': 0.63}
+{'loss': 0.5352, 'grad_norm': 16.826555252075195, 'learning_rate': 1.7302777567837722e-05, 'epoch': 0.79}
+{'loss': 0.5632, 'grad_norm': 24.515727996826172, 'learning_rate': 1.603436688761016e-05, 'epoch': 0.95}
+{'eval_loss': 0.5116273164749146, 'eval_runtime': 0.47, 'eval_samples_per_second': 1349.001, 'eval_steps_per_second': 85.11, 'epoch': 1.0}
+{'loss': 0.4684, 'grad_norm': 6.549318313598633, 'learning_rate': 1.4590089816006518e-05, 'epoch': 1.11}
+{'loss': 0.4368, 'grad_norm': 19.03080940246582, 'learning_rate': 1.3012038556146182e-05, 'epoch': 1.27}
+{'loss': 0.4183, 'grad_norm': 15.65442180633545, 'learning_rate': 1.1346204043888207e-05, 'epoch': 1.42}
+{'loss': 0.4255, 'grad_norm': 11.23552131652832, 'learning_rate': 9.641135581878091e-06, 'epoch': 1.58}
+{'loss': 0.3934, 'grad_norm': 23.470462799072266, 'learning_rate': 7.946525912212527e-06, 'epoch': 1.74}
+{'loss': 0.3864, 'grad_norm': 22.238224029541016, 'learning_rate': 6.311762964552708e-06, 'epoch': 1.9}
+{'eval_loss': 0.5012288093566895, 'eval_runtime': 0.4736, 'eval_samples_per_second': 1338.754, 'eval_steps_per_second': 84.464, 'epoch': 2.0}
+{'loss': 0.3608, 'grad_norm': 17.03329086303711, 'learning_rate': 4.78449048773176e-06, 'epoch': 2.06}
+{'loss': 0.2793, 'grad_norm': 24.82489013671875, 'learning_rate': 3.4092195140002983e-06, 'epoch': 2.22}
+{'loss': 0.274, 'grad_norm': 17.428577423095703, 'learning_rate': 2.2260311235808553e-06, 'epoch': 2.37}
+{'loss': 0.3072, 'grad_norm': 16.865066528320312, 'learning_rate': 1.269408316333499e-06, 'epoch': 2.53}
+{'loss': 0.2944, 'grad_norm': 12.988115310668945, 'learning_rate': 5.672310346203847e-07, 'epoch': 2.69}
+{'loss': 0.2734, 'grad_norm': 10.353713035583496, 'learning_rate': 1.3996362655642414e-07, 'epoch': 2.85}
+{'eval_loss': 0.5187592506408691, 'eval_runtime': 0.4716, 'eval_samples_per_second': 1344.423, 'eval_steps_per_second': 84.822, 'epoch': 3.0}
+{'train_runtime': 73.7721, 'train_samples_per_second': 205.606, 'train_steps_per_second': 12.85, 'train_loss': 0.425655099410045, 'epoch': 3.0}
+=== Fine-tuned | Bernie (in-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.81      0.73      0.77       292
+       FAVOR       0.79      0.85      0.82       343
+
+    accuracy                           0.80       635
+   macro avg       0.80      0.79      0.79       635
+weighted avg       0.80      0.80      0.80       635
+
+=== Fine-tuned | Trump (cross-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.68      0.82      0.75       425
+       FAVOR       0.71      0.54      0.61       352
+
+    accuracy                           0.69       777
+   macro avg       0.70      0.68      0.68       777
+weighted avg       0.70      0.69      0.69       777
+
+=== Fine-tuned | Biden (cross-target) ===
+              precision    recall  f1-score   support
+
+     AGAINST       0.81      0.79      0.80       408
+       FAVOR       0.75      0.78      0.77       337
+
+    accuracy                           0.79       745
+   macro avg       0.78      0.78      0.78       745
+weighted avg       0.79      0.79      0.79       745
+
