@@ -1,0 +1,33 @@
+=== Zero-shot | Trump === 0.70            
+
+=== Zero-shot | Biden ===  0.83
+
+=== Zero-shot | Bernie === 0.77
+
+
+
+================ RUNNING FEW-SHOT k=4 ================
+=== Few-shot k=4 | Trump === 0.74
+             
+=== Few-shot k=4 | Biden === 0.84
+              
+=== Few-shot k=4 | Bernie ===  0.77
+
+
+
+================ RUNNING FEW-SHOT k=8 ================
+=== Few-shot k=8 | Trump === 0.66
+                         
+=== Few-shot k=8 | Biden === 0.83
+                       
+=== Few-shot k=8 | Bernie === 0.74
+            
+
+
+================ RUNNING FEW-SHOT k=12 ================
+=== Few-shot k=12 | Trump === 0.68
+             
+=== Few-shot k=12 | Biden === 0.78  
+            
+=== Few-shot k=12 | Bernie === 0.76
+             
